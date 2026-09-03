@@ -1,0 +1,9 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# In case anything outside frontend/ or backend/ ever needs it
+.env
+.env.local
