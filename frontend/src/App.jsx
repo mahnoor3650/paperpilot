@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import TopicForm from "./components/TopicForm";
 import StatusLog from "./components/StatusLog";
 import ResultsTable from "./components/ResultsTable";
+import Evaluation from "./components/Evaluation";
 import { streamRun, exportBrief } from "./api";
 import "./App.css";
 
@@ -24,6 +25,8 @@ const STEPS = [
 ];
 
 export default function App() {
+  // "review" | "eval"; http://localhost:5173/#eval opens the Evaluation tab directly.
+  const [tab, setTab] = useState(() => (window.location.hash === "#eval" ? "eval" : "review"));
   const [topic, setTopic] = useState("");
   const [running, setRunning] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -121,6 +124,25 @@ export default function App() {
         <span className="pill">Human-in-the-loop</span>
       </nav>
 
+      <div className="tabs">
+        <button
+          className={`tab ${tab === "review" ? "active" : ""}`}
+          onClick={() => setTab("review")}
+        >
+          Literature Review
+        </button>
+        <button
+          className={`tab ${tab === "eval" ? "active" : ""}`}
+          onClick={() => setTab("eval")}
+        >
+          Evaluation (AgentLens)
+        </button>
+      </div>
+
+      {tab === "eval" && <Evaluation />}
+
+      {/* Hidden, not unmounted, so switching tabs keeps your search and review state. */}
+      <div className="review-view" hidden={tab !== "review"}>
       <section className="hero-card">
         <h1>Turn a research topic into a literature review</h1>
         <p className="subtitle">
@@ -169,6 +191,7 @@ export default function App() {
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }

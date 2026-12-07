@@ -1,0 +1,303 @@
+/* Everything is namespaced under .eval-* so it cannot affect the PaperPilot table. */
+
+.eval-view {
+  --eval-good: #0ca30c;
+  --eval-bad: #d03b3b;
+  --eval-warn: #b8790f;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.eval-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+}
+
+.eval-card h2 {
+  margin: 0 0 8px;
+  color: var(--text-h);
+}
+
+.eval-lead {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.eval-muted {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.eval-muted code,
+.eval-code {
+  font-family: var(--mono);
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.eval-code {
+  display: block;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text-h);
+  margin: 12px 0;
+}
+
+.eval-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.eval-step {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.eval-step h3 {
+  margin: 6px 0;
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+.eval-step p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.eval-step-n {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.eval-stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .eval-stat-tiles,
+  .eval-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.eval-stat-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+
+.eval-stat-value {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1.1;
+}
+
+.eval-stat-label {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.eval-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.eval-bar-row {
+  display: grid;
+  grid-template-columns: 170px 1fr 36px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.eval-bar-row:hover {
+  background: var(--accent-bg);
+}
+
+.eval-bar-label {
+  font-size: 13px;
+  text-align: right;
+}
+
+.eval-bar-track {
+  height: 20px;
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+
+.eval-bar-fill {
+  height: 100%;
+  min-width: 4px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.eval-bar-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.eval-table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.eval-table th,
+.eval-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eval-table th {
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.eval-paper {
+  min-width: 220px;
+  color: var(--text-h);
+}
+
+.eval-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.eval-badge-ok {
+  background: rgba(12, 163, 12, 0.12);
+  color: var(--eval-good);
+}
+
+.eval-badge-err {
+  background: rgba(208, 59, 59, 0.1);
+  color: var(--eval-bad);
+}
+
+.eval-consistency {
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+.eval-good { color: var(--eval-good); }
+.eval-warn { color: var(--eval-warn); }
+.eval-bad { color: var(--eval-bad); }
+
+.eval-glossary {
+  margin: 8px 0 16px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* Tab bar (used by App.jsx) */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 20px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-color: var(--accent-border);
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Polish */
+.eval-card h2 { font-size: 20px; }
+
+.eval-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.eval-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-page);
+  color: var(--text);
+}
+
+.eval-chip code {
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.eval-stat-hint {
+  margin-top: 2px;
+  font-size: 11.5px;
+  opacity: 0.75;
+}
+
+.eval-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 15px;
+}
+
+.eval-table tbody tr:hover {
+  background: var(--accent-bg);
+}
+
+.eval-card + .eval-card { margin-top: 0; }

@@ -442,3 +442,14 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Wrapper for the Literature Review tab: keeps the same vertical rhythm as .app */
+.review-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.review-view[hidden] {
+  display: none;
+}

@@ -1,6 +1,8 @@
 import json
 import logging
+import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -11,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel
 
-from .claude_client import ClaudeExtractor
+from .claude_client import GROQ_MODEL, ClaudeExtractor
 from .pipeline import run_pipeline
 from .schema import PaperRecord, RunRequest
 
@@ -41,6 +43,40 @@ async def run(request: RunRequest):
             yield json.dumps(event) + "\n"
 
     return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+
+# --- Evaluation (AgentLens) -------------------------------------------------
+# AgentLens stays a separate project so the evaluator is independent of the
+# system it tests. PaperPilot only *reads* its output files to display them.
+AGENTLENS_DATA = Path(
+    os.getenv(
+        "AGENTLENS_DATA_DIR",
+        Path(__file__).resolve().parents[3] / "AgentLens" / "backend" / "data",
+    )
+)
+
+
+def _read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+@app.get("/api/evaluation")
+async def evaluation():
+    """Latest AgentLens report card (results.json) plus labeling progress."""
+    results = _read_json(AGENTLENS_DATA / "results.json")
+    ground_truth = _read_json(AGENTLENS_DATA / "ground_truth.json") or []
+    return {
+        "available": results is not None,
+        "results": results,
+        "labeling": {
+            "candidates": len(ground_truth),
+            "labeled": sum(1 for p in ground_truth if p.get("labeled")),
+        },
+        "models": {
+            "subject": GROQ_MODEL,
+            "judge": os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b"),
+        },
+    }
 
 
 class ExportRequest(BaseModel):

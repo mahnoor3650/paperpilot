@@ -40,6 +40,14 @@ export async function streamRun(topic, maxPapers, onEvent, signal) {
   }
 }
 
+export async function fetchEvaluation() {
+  const response = await fetch(`${API_BASE}/api/evaluation`);
+  if (!response.ok) {
+    throw new Error(`Evaluation request failed: ${response.status}`);
+  }
+  return response.json();
+}
+
 export async function exportBrief(topic, records) {
   const response = await fetch(`${API_BASE}/api/export`, {
     method: "POST",
